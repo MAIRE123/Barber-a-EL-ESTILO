@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Barbería El Estilo | Cortes y barba en Licey al Medio</title>
+
+  <meta
+    name="description"
+    content="Barbería El Estilo en Licey al Medio: cortes clásicos y fade, arreglo de barba y combos. Consulta los servicios y prueba el formulario de citas."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-principal: #0c0c0e;
+      --bg-secundario: #151519;
+      --bg-tarjeta: #1c1c22;
+      --bg-input: #111115;
+      --dorado: #d4a359;
+      --dorado-hover: #e5b870;
+      --dorado-suave: rgba(212, 163, 89, 0.14);
+      --rojo-barbero: #a82020;
+      --azul-barbero: #1b3668;
+      --texto-claro: #f4f4f6;
+      --texto-secundario: #a4a4b0;
+      --borde-sutil: rgba(255, 255, 255, 0.09);
+      --borde-dorado: rgba(212, 163, 89, 0.38);
+      --sombra-profunda: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+      background-color: var(--bg-principal);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(212, 163, 89, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 85% 60%, rgba(168, 32, 32, 0.05) 0%, transparent 45%);
+      color: var(--texto-claro);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .precio, .boton {
+      font-family: "Oswald", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    /* ================= HEADER ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(12, 12, 14, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 40px;
+      border-bottom: 1px solid var(--borde-dorado);
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--rojo-barbero) 0 14px,
+        #e5e5e5 14px 28px,
+        var(--azul-barbero) 28px 42px,
+        #e5e5e5 42px 56px
+      );
+      opacity: 0.88;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    header h1 a {
+      color: var(--texto-claro);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    header h1 span {
+      color: var(--dorado);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    nav a {
+      position: relative;
+      color: var(--texto-secundario);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: 0.5px;
+      padding: 4px 0;
+      transition: color 0.25s ease;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--dorado);
+      transition: width 0.25s ease;
+    }
+
+    nav a:hover,
+    header h1 a:hover {
+      color: var(--texto-claro);
+    }
+
+    nav a:hover::after,
+    nav a.activo::after {
+      width: 100%;
+    }
+
+    nav a.activo {
+      color: var(--dorado);
+    }
+
+    nav a.activo::after {
+      width: 100%;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--dorado);
+      outline-offset: 3px;
+    }
+
+    #inicio,
+    section {
+      scroll-margin-top: 90px;
+    }
+
+    /* ================= PORTADA ================= */
+    .portada {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at center, rgba(212, 163, 89, 0.16) 0%, rgba(12, 12, 14, 0.94) 70%),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(168, 32, 32, 0.25) 0 24px,
+          rgba(255, 255, 255, 0.08) 24px 48px,
+          rgba(27, 54, 104, 0.25) 48px 72px,
+          rgba(255, 255, 255, 0.08) 72px 96px
+        ),
+        #09090b;
+      color: var(--texto-claro);
+      text-align: center;
+      padding: 105px 24px 95px;
+      border-bottom: 1px solid var(--borde-sutil);
+    }
+
+    .portada::before {
+      content: "EST. LICEY AL MEDIO · CORTE & NAVAJA";
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--dorado);
+      border: 1px solid var(--borde-dorado);
+      background: rgba(212, 163, 89, 0.08);
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 18px;
+    }
+
+    .portada h2 {
+      font-size: clamp(2.5rem, 5vw, 3.8rem);
+      font-weight: 700;
+      margin: 0 auto 14px;
+      letter-spacing: 2px;
+      line-height: 1.1;
+      max-width: 750px;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .portada p {
+      max-width: 560px;
+      margin: 0 auto 30px;
+      color: #c8c8d0;
+      font-size: 1.05rem;
+    }
+
+    .boton {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--dorado) 0%, #b88438 100%);
+      color: #0c0c0e;
+      padding: 14px 34px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 0;
+      font-size: 1.05rem;
+      letter-spacing: 1.2px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(212, 163, 89, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .boton:hover {
+      background: linear-gradient(135deg, var(--dorado-hover) 0%, var(--dorado) 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(212, 163, 89, 0.38);
+    }
+
+    .boton:active {
+      transform: translateY(0);
+    }
+
+    /* ================= SECCIONES ================= */
+    section {
+      padding: 60px 32px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    section > h2 {
+      font-size: 2rem;
+      margin: 0 0 26px;
+      padding-left: 16px;
+      border-left: 4px solid var(--dorado);
+      color: var(--texto-claro);
+    }
+
+    /* ================= FILTROS (TODOS, CORTES, BARBA, COMBOS) ================= */
+    .filtros {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+      padding: 12px;
+      background: var(--bg-secundario);
+      border: 1px solid var(--borde-sutil);
+      border-radius: 14px;
+    }
+
+    .filtros button {
+      background: var(--bg-tarjeta);
+      color: var(--texto-claro);
+      border: 1px solid var(--borde-sutil);
+      padding: 10px 24px;
+      border-radius: 10px;
+      font-family: "Oswald", sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .filtros button:hover {
+      border-color: var(--dorado);
+      color: var(--dorado);
+      transform: translateY(-1px);
+    }
+
+    .filtros button.activo {
+      background: linear-gradient(135deg, var(--dorado) 0%, #b88438 100%);
+      color: #0c0c0e;
+      border-color: var(--dorado);
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(212, 163, 89, 0.28);
+    }
+
+    /* ================= SERVICIOS ================= */
+    .servicios {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .servicio {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: linear-gradient(180deg, var(--bg-tarjeta) 0%, var(--bg-secundario) 100%);
+      border: 1px solid var(--borde-sutil);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: var(--sombra-profunda);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+
+    .servicio::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--dorado), transparent);
+      opacity: 0.8;
+    }
+
+    .servicio:hover {
+      transform: translateY(-5px);
+      border-color: var(--borde-dorado);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.6);
+    }
+
+    .servicio .icono {
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      background: var(--dorado-suave);
+      border: 1px solid var(--borde-dorado);
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .servicio h3 {
+      margin: 0 0 6px;
+      font-size: 1.3rem;
+      color: var(--texto-claro);
+      letter-spacing: 0.5px;
+      min-height: 3.2em;
+      line-height: 1.2;
+    }
+
+    .servicio .duracion {
+      color: var(--texto-secundario);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .precio {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--dorado);
+      margin-top: 12px;
+    }
+
+    .reservar-servicio {
+      margin-top: auto;
+      padding: 11px 16px;
+      border: 1px solid var(--borde-dorado);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--dorado);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      width: 100%;
+      height: 48px;
+      min-height: 48px;
+      flex-shrink: 0;
+    }
+
+    .reservar-servicio:hover {
+      background: var(--dorado);
+      color: #0c0c0e;
+    }
+
+    .vacio {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--texto-secundario);
+      padding: 36px;
+      background: var(--bg-secundario);
+      border-radius: 12px;
+      border: 1px dashed var(--borde-sutil);
+    }
+
+    /* ================= FORMULARIO DE CITAS ================= */
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 24px;
+      background: var(--bg-secundario);
+      border: 1px solid var(--borde-sutil);
+      padding: 32px;
+      border-radius: 16px;
+      box-shadow: var(--sombra-profunda);
+    }
+
+    form label {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: #d0d0d8;
+      letter-spacing: 0.3px;
+    }
+
+    form input,
+    form select,
+    form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--bg-input);
+      color: var(--texto-claro);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-family: inherit;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    form input::placeholder,
+    form textarea::placeholder {
+      color: #646470;
+    }
+
+    form input:focus,
+    form select:focus,
+    form textarea:focus {
+      outline: none;
+      border-color: var(--dorado);
+      box-shadow: 0 0 0 3px rgba(212, 163, 89, 0.15);
+    }
+
+    .completo {
+      grid-column: 1 / -1;
+    }
+
+    .nota {
+      margin: 0 0 4px;
+      padding: 12px 16px;
+      background: rgba(212, 163, 89, 0.08);
+      border-left: 3px solid var(--dorado);
+      border-radius: 6px;
+      color: #c8c8d2;
+      font-size: 0.88rem;
+    }
+
+    #mensaje {
+      grid-column: 1 / -1;
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    #mensaje.error {
+      display: block;
+      background: rgba(220, 53, 69, 0.14);
+      border: 1px solid rgba(220, 53, 69, 0.4);
+      color: #ff8b94;
+    }
+
+    #mensaje.ok {
+      display: block;
+      background: rgba(25, 135, 84, 0.16);
+      border: 1px solid rgba(25, 135, 84, 0.45);
+      color: #6ee7b7;
+    }
+
+    /* ================= CALENDARIO DE CITAS ================= */
+    .selector-fecha {
+      position: relative;
+      width: 100%;
+    }
+
+    .selector-fecha input {
+      cursor: pointer;
+    }
+
+    .calendario {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      z-index: 80;
+      width: min(320px, 100%);
+      padding: 16px;
+      background: var(--bg-tarjeta);
+      border: 1px solid var(--borde-dorado);
+      border-radius: 12px;
+      box-shadow: var(--sombra-profunda);
+      display: none;
+    }
+
+    .calendario.abierto {
+      display: block;
+    }
+
+    .calendario-cabecera {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .calendario-cabecera strong {
+      color: var(--texto-claro);
+      text-transform: capitalize;
+    }
+
+    .calendario-cabecera button {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--borde-sutil);
+      border-radius: 7px;
+      background: var(--bg-secundario);
+      color: var(--dorado);
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .calendario-dias,
+    .calendario-numeros {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      text-align: center;
+    }
+
+    .calendario-dias span {
+      color: var(--texto-secundario);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 0;
+    }
+
+    .calendario-numeros button,
+    .calendario-numeros span {
+      min-width: 0;
+      height: 34px;
+    }
+
+    .calendario-numeros button {
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--texto-claro);
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .calendario-numeros button:hover:not(:disabled),
+    .calendario-numeros button.seleccionado {
+      background: var(--dorado);
+      color: #0c0c0e;
+    }
+
+    .calendario-numeros button:disabled {
+      color: #55545b;
+      background: rgba(255, 255, 255, 0.035);
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .calendario-ayuda {
+      margin: 12px 0 0;
+      color: var(--texto-secundario);
+      font-size: 0.75rem;
+    }
+
+    /* ================= CONTACTO ================= */
+    .contacto {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .contacto div {
+      background: var(--bg-secundario);
+      border: 1px solid var(--borde-sutil);
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: var(--sombra-profunda);
+      transition: border-color 0.25s ease;
+    }
+
+    .contacto div:hover {
+      border-color: var(--borde-dorado);
+    }
+
+    .contacto h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      color: var(--dorado);
+    }
+
+    .contacto p {
+      margin: 0;
+      color: #c4c4ce;
+      font-size: 0.95rem;
+    }
+
+    .contacto p + p {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--texto-secundario);
+    }
+
+    .contacto a {
+      color: var(--texto-claro);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px dashed var(--dorado);
+      transition: color 0.2s ease;
+    }
+
+    .contacto a:hover {
+      color: var(--dorado);
+    }
+
+    /* ================= WHATSAPP FLOTANTE ================= */
+    .whatsapp-flotante {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 10px 25px rgba(18, 140, 126, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .whatsapp-flotante svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .whatsapp-flotante:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.06);
+      box-shadow: 0 14px 30px rgba(18, 140, 126, 0.55);
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: #070709;
+      border-top: 1px solid var(--borde-sutil);
+      color: var(--texto-secundario);
+      text-align: center;
+      padding: 28px 20px 85px;
+      font-size: 0.88rem;
+      letter-spacing: 0.3px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 850px) {
+      .servicios,
+      .contacto {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px 14px;
+      }
+
+      header h1 {
+        font-size: 1.3rem;
+      }
+
+      nav {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 18px;
+      }
+
+      nav a {
+        font-size: 0.84rem;
+      }
+
+      #inicio,
+      section {
+        scroll-margin-top: 125px;
+      }
+
+      .portada {
+        padding: 65px 16px 55px;
+      }
+
+      .portada::before {
+        font-size: 0.65rem;
+        letter-spacing: 1.8px;
+        padding: 6px 12px;
+      }
+
+      .portada h2 {
+        font-size: clamp(1.9rem, 7vw, 2.7rem);
+      }
+
+      .portada p {
+        font-size: 0.92rem;
+      }
+
+      .boton {
+        max-width: 100%;
+        padding: 12px 22px;
+        font-size: 0.95rem;
+      }
+
+      section {
+        padding: 34px 14px;
+      }
+
+      section > h2 {
+        font-size: 1.65rem;
+        margin-bottom: 20px;
+      }
+
+      .filtros {
+        justify-content: center;
+        gap: 8px;
+        padding: 9px;
+      }
+
+      .filtros button {
+        padding: 9px 14px;
+        font-size: 0.88rem;
+      }
+
+      .servicios {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .servicio {
+        min-width: 0;
+        padding: 14px 11px;
+        border-radius: 11px;
+      }
+
+      .servicio .icono {
+        width: 40px;
+        height: 40px;
+        font-size: 1.35rem;
+        margin-bottom: 10px;
+      }
+
+      .servicio h3 {
+        font-size: 1rem;
+        min-height: 2.4em;
+        overflow-wrap: anywhere;
+      }
+
+      .servicio .duracion {
+        font-size: 0.76rem;
+      }
+
+      .precio {
+        font-size: 1.25rem;
+        margin-top: 8px;
+      }
+
+      .reservar-servicio {
+        padding: 9px 6px;
+        height: auto;
+        min-height: 44px;
+        font-size: 0.75rem;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+      }
+
+      form {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 18px 14px;
+      }
+
+      form input,
+      form select,
+      form textarea {
+        min-width: 0;
+        font-size: 0.92rem;
+      }
+
+      .completo {
+        grid-column: 1;
+      }
+
+      .contacto {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .contacto div {
+        padding: 18px;
+      }
+
+      .whatsapp-flotante {
+        right: 12px;
+        bottom: 12px;
+        padding: 10px 14px;
+        font-size: 0.85rem;
+      }
+
+      footer {
+        padding: 24px 14px 80px;
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      nav {
+        gap: 8px 12px;
+      }
+
+      nav a {
+        font-size: 0.78rem;
+      }
+
+      .servicios {
+        gap: 9px;
+      }
+
+      .servicio {
+        padding: 12px 9px;
+      }
+
+      .reservar-servicio {
+        font-size: 0.7rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>
+      <a href="#inicio">💈 Barbería <span>El Estilo</span></a>
+    </h1>
+
+    <nav aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#citas">Citas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="portada" id="inicio">
+      <h2>Tu estilo, a tiempo</h2>
+      <p>
+        Cortes, barba y combos en Licey al Medio.
+        Consulta nuestros servicios y prueba el formulario de citas.
+      </p>
+      <a class="boton" href="#citas">Reservar cita</a>
+    </div>
+
+    <section id="servicios">
+      <h2>Servicios y precios</h2>
+
+      <div class="filtros" aria-label="Filtrar servicios">
+        <button type="button" class="activo" data-categoria="todos" aria-pressed="true">
+          Todos
+        </button>
+        <button type="button" data-categoria="cortes" aria-pressed="false">
+          Cortes
+        </button>
+        <button type="button" data-categoria="barba" aria-pressed="false">
+          Barba
+        </button>
+        <button type="button" data-categoria="combos" aria-pressed="false">
+          Combos
+        </button>
+      </div>
+
+      <div class="servicios" id="listaServicios"></div>
+    </section>
+
+    <section id="citas">
+      <h2>Reserva tu cita</h2>
+
+      <form id="formCita" novalidate>
+        <p class="completo nota">
+          Sitio de práctica: este formulario muestra una confirmación de
+          ejemplo, pero no envía ni guarda la cita. Los campos marcados
+          con * son obligatorios.
+        </p>
+
+        <label>
+          Nombre *
+          <input
+            type="text"
+            id="nombre"
+            placeholder="Ej.: Pedro Martínez"
+            autocomplete="name"
+            required
+          >
+        </label>
+
+        <label>
+          Teléfono *
+          <input
+            type="text"
+            id="telefono"
+            placeholder="809-000-0000"
+            autocomplete="tel"
+            inputmode="numeric"
+            pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+            maxlength="12"
+            required
+          >
+        </label>
+
+        <label>
+          Servicio *
+          <select id="servicio" required></select>
+        </label>
+
+        <label>
+          Barbero
+          <select id="barbero">
+            <option>Cualquiera disponible</option>
+            <option>Luis</option>
+            <option>Carlos</option>
+            <option>Miguel</option>
+          </select>
+        </label>
+
+        <label>
+          Fecha *
+          <div class="selector-fecha">
+            <input
+              type="text"
+              id="fecha"
+              placeholder="Selecciona una fecha"
+              autocomplete="off"
+              readonly
+              required
+              aria-haspopup="dialog"
+              aria-expanded="false"
+            >
+            <div class="calendario" id="calendario" role="dialog" aria-label="Seleccionar fecha de la cita">
+              <div class="calendario-cabecera">
+                <button type="button" id="mesAnterior" aria-label="Mes anterior">‹</button>
+                <strong id="mesAnio"></strong>
+                <button type="button" id="mesSiguiente" aria-label="Mes siguiente">›</button>
+              </div>
+              <div class="calendario-dias" aria-hidden="true">
+                <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+              </div>
+              <div class="calendario-numeros" id="diasCalendario"></div>
+              <p class="calendario-ayuda">Los domingos aparecen en gris y no se pueden reservar.</p>
+            </div>
+          </div>
+        </label>
+
+        <label>
+          Hora *
+          <select id="hora" required>
+            <option value="">Selecciona una hora</option>
+          </select>
+        </label>
+
+        <label class="completo">
+          Comentarios
+          <textarea
+            id="comentarios"
+            rows="3"
+            placeholder="Ej.: quiero el fade bajito"
+          ></textarea>
+        </label>
+
+        <div id="mensaje" role="status" aria-live="polite"></div>
+
+        <div class="completo">
+          <button type="submit" class="boton">Reservar</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="contacto">
+      <h2>Contacto</h2>
+
+      <div class="contacto">
+        <div>
+          <h3>📍 Dirección</h3>
+          <p>Av. Duarte #45, Licey al Medio, Santiago.</p>
+        </div>
+
+        <div>
+          <h3>🕘 Horario</h3>
+          <p>
+            Lunes a sábado<br>
+            9:00 a. m. – 7:00 p. m.<br>
+            Domingo cerrado
+          </p>
+        </div>
+
+        <div>
+          <h3>📱 WhatsApp</h3>
+          <p>
+            <a
+              href="https://wa.me/18090000000"
+              target="_blank"
+              rel="noopener noreferrer"
+            >809-000-0000</a>
+          </p>
+          <p>Este número es solo un ejemplo para la práctica.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Barbería El Estilo · Versión 2 ·
+    Sitio de práctica con fines educativos
+  </footer>
+
+  <a
+    class="whatsapp-flotante"
+    href="https://wa.me/18090000000"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Abrir WhatsApp con el número de ejemplo"
+  >
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+      <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.402L3.1 28.8l6.582-1.726a12.74 12.74 0 0 0 6.322 1.678h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.72 12.72 0 0 0 16.004 3.2zm0 23.394h-.004a10.6 10.6 0 0 1-5.404-1.48l-.388-.23-3.906 1.024 1.042-3.808-.252-.402a10.576 10.576 0 0 1-1.624-5.646c0-5.854 4.764-10.618 10.624-10.618 2.836 0 5.502 1.106 7.506 3.112a10.55 10.55 0 0 1 3.106 7.51c0 5.856-4.764 10.618-10.62 10.618zm5.824-7.95c-.32-.16-1.888-.932-2.18-1.038-.292-.106-.504-.16-.716.16-.212.32-.822 1.038-1.008 1.25-.186.214-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.214.052-.4-.026-.558-.08-.16-.716-1.728-.982-2.366-.258-.622-.52-.538-.716-.548l-.61-.01c-.212 0-.558.08-.85.4-.292.32-1.116 1.09-1.116 2.658s1.142 3.082 1.302 3.296c.16.212 2.248 3.432 5.446 4.812.76.328 1.354.524 1.816.672.764.242 1.46.208 2.01.126.614-.092 1.888-.772 2.154-1.518.266-.744.266-1.382.186-1.516-.08-.134-.292-.214-.612-.374z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script>
+    const servicios = [
+      {
+        nombre: "Corte clásico",
+        categoria: "cortes",
+        precio: 300,
+        duracion: "30 min",
+        icono: "✂️"
+      },
+      {
+        nombre: "Corte fade",
+        categoria: "cortes",
+        precio: 400,
+        duracion: "40 min",
+        icono: "💇‍♂️"
+      },
+      {
+        nombre: "Corte de niño",
+        categoria: "cortes",
+        precio: 250,
+        duracion: "25 min",
+        icono: "👦"
+      },
+      {
+        nombre: "Diseño de cejas",
+        categoria: "cortes",
+        precio: 150,
+        duracion: "15 min",
+        icono: "🪒"
+      },
+      {
+        nombre: "Arreglo de barba",
+        categoria: "barba",
+        precio: 200,
+        duracion: "20 min",
+        icono: "🧔"
+      },
+      {
+        nombre: "Barba con toalla caliente",
+        categoria: "barba",
+        precio: 300,
+        duracion: "30 min",
+        icono: "♨️"
+      },
+      {
+        nombre: "Corte + barba",
+        categoria: "combos",
+        precio: 550,
+        duracion: "50 min",
+        icono: "💈"
+      },
+      {
+        nombre: "Combo completo (corte, barba y lavado)",
+        categoria: "combos",
+        precio: 1200,
+        duracion: "75 min",
+        icono: "⭐"
+      }
+    ];
+
+    const lista = document.getElementById("listaServicios");
+    const selectServicio = document.getElementById("servicio");
+    const formulario = document.getElementById("formCita");
+    const campoFecha = document.getElementById("fecha");
+    const campoHora = document.getElementById("hora");
+    const campoTelefono = document.getElementById("telefono");
+    const calendario = document.getElementById("calendario");
+    const diasCalendario = document.getElementById("diasCalendario");
+    const mesAnio = document.getElementById("mesAnio");
+    const mensaje = document.getElementById("mensaje");
+
+    function formatearPrecio(precio) {
+      return precio.toLocaleString("en-US");
+    }
+
+    function obtenerFechaHoy() {
+      const hoy = new Date();
+      const anio = hoy.getFullYear();
+      const mes = String(hoy.getMonth() + 1).padStart(2, "0");
+      const dia = String(hoy.getDate()).padStart(2, "0");
+
+      return `${anio}-${mes}-${dia}`;
+    }
+
+    // Después de las 7:00 p. m., ya no se permiten citas para hoy.
+    function hoyEstaCerrado() {
+      const ahora = new Date();
+      return ahora.getHours() >= 19;
+    }
+
+    function mostrarServicios(categoria) {
+      lista.innerHTML = "";
+
+      const filtrados = servicios.filter(
+        servicio =>
+          categoria === "todos" || servicio.categoria === categoria
+      );
+
+      if (filtrados.length === 0) {
+        lista.innerHTML =
+          '<p class="vacio">No hay servicios en esta categoría.</p>';
+        return;
+      }
+
+      filtrados.forEach(servicio => {
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "servicio";
+
+        tarjeta.innerHTML = `
+          <div class="icono">${servicio.icono}</div>
+          <h3>${servicio.nombre}</h3>
+          <div class="duracion">⏱ ${servicio.duracion}</div>
+          <div class="precio">
+            RD$ ${formatearPrecio(servicio.precio)}
+          </div>
+          <button type="button" class="reservar-servicio">
+            Reservar este servicio
+          </button>
+        `;
+
+        tarjeta
+          .querySelector(".reservar-servicio")
+          .addEventListener("click", () => {
+            selectServicio.value = servicio.nombre;
+            mensaje.className = "";
+            mensaje.textContent = "";
+            document.getElementById("citas").scrollIntoView({
+              behavior: "smooth"
+            });
+          });
+
+        lista.appendChild(tarjeta);
+      });
+    }
+
+    servicios.forEach(servicio => {
+      const opcion = document.createElement("option");
+      opcion.value = servicio.nombre;
+      opcion.textContent =
+        `${servicio.nombre} — RD$ ${formatearPrecio(servicio.precio)}` +
+        ` — ${servicio.duracion}`;
+
+      selectServicio.appendChild(opcion);
+    });
+
+    document.querySelectorAll(".filtros button").forEach(boton => {
+      boton.addEventListener("click", () => {
+        document.querySelectorAll(".filtros button").forEach(elemento => {
+          elemento.classList.remove("activo");
+          elemento.setAttribute("aria-pressed", "false");
+        });
+
+        boton.classList.add("activo");
+        boton.setAttribute("aria-pressed", "true");
+        mostrarServicios(boton.dataset.categoria);
+      });
+    });
+
+    // Acepta únicamente números, limita a 10 dígitos y agrega los guiones.
+    campoTelefono.addEventListener("input", () => {
+      const numeros = campoTelefono.value.replace(/[^0-9]/g, "").slice(0, 10);
+
+      if (numeros.length <= 3) {
+        campoTelefono.value = numeros;
+      } else if (numeros.length <= 6) {
+        campoTelefono.value = `${numeros.slice(0, 3)}-${numeros.slice(3)}`;
+      } else {
+        campoTelefono.value =
+          `${numeros.slice(0, 3)}-${numeros.slice(3, 6)}-${numeros.slice(6)}`;
+      }
+    });
+
+    // Horario disponible: lunes a sábado, de 9:00 AM a 7:00 PM.
+    // Se ofrecen espacios cada 30 minutos y siempre se muestra AM/PM.
+    for (let minutos = 9 * 60; minutos <= 19 * 60; minutos += 30) {
+      const hora24 = Math.floor(minutos / 60);
+      const minuto = minutos % 60;
+      const sufijo = hora24 < 12 ? "AM" : "PM";
+      const hora12 = hora24 % 12 || 12;
+      const valor = `${String(hora24).padStart(2, "0")}:${String(minuto).padStart(2, "0")}`;
+      const opcion = document.createElement("option");
+      opcion.value = valor;
+      opcion.textContent = `${hora12}:${String(minuto).padStart(2, "0")} ${sufijo}`;
+      campoHora.appendChild(opcion);
+    }
+
+    let mesVisible = new Date();
+    mesVisible = new Date(mesVisible.getFullYear(), mesVisible.getMonth(), 1);
+
+    function fechaLocal(anio, mes, dia) {
+      return `${anio}-${String(mes + 1).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
+    }
+
+    function renderizarCalendario() {
+      const anio = mesVisible.getFullYear();
+      const mes = mesVisible.getMonth();
+      const primerDia = new Date(anio, mes, 1);
+      const diasMes = new Date(anio, mes + 1, 0).getDate();
+      const espaciosIniciales = (primerDia.getDay() + 6) % 7;
+      const hoy = obtenerFechaHoy();
+
+      mesAnio.textContent = mesVisible.toLocaleDateString("es-DO", {
+        month: "long",
+        year: "numeric"
+      });
+      diasCalendario.innerHTML = "";
+
+      for (let i = 0; i < espaciosIniciales; i++) {
+        diasCalendario.appendChild(document.createElement("span"));
+      }
+
+      for (let dia = 1; dia <= diasMes; dia++) {
+        const fecha = fechaLocal(anio, mes, dia);
+        const fechaObjeto = new Date(anio, mes, dia);
+        const esDomingo = fechaObjeto.getDay() === 0;
+        const esPasada = fecha < hoy;
+        const esHoyCerrado = fecha === hoy && hoyEstaCerrado();
+        const botonDia = document.createElement("button");
+
+        botonDia.type = "button";
+        botonDia.textContent = dia;
+        botonDia.disabled = esDomingo || esPasada || esHoyCerrado;
+        botonDia.setAttribute("aria-label",
+          esDomingo ? `${dia}, domingo, cerrado` :
+          esHoyCerrado ? `${dia}, horario de hoy cerrado` : `${dia}`
+        );
+
+        if (campoFecha.value === fecha) {
+          botonDia.classList.add("seleccionado");
+          botonDia.setAttribute("aria-pressed", "true");
+        }
+
+        if (!botonDia.disabled) {
+          botonDia.addEventListener("click", () => {
+            campoFecha.value = fecha;
+            calendario.classList.remove("abierto");
+            campoFecha.setAttribute("aria-expanded", "false");
+            mensaje.className = "";
+            mensaje.textContent = "";
+          });
+        }
+
+        diasCalendario.appendChild(botonDia);
+      }
+    }
+
+    function abrirCalendario() {
+      const hoy = new Date();
+      if (campoFecha.value) {
+        const [anio, mes] = campoFecha.value.split("-").map(Number);
+        mesVisible = new Date(anio, mes - 1, 1);
+      } else {
+        mesVisible = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+      }
+      renderizarCalendario();
+      calendario.classList.add("abierto");
+      campoFecha.setAttribute("aria-expanded", "true");
+    }
+
+    campoFecha.addEventListener("click", abrirCalendario);
+    campoFecha.addEventListener("keydown", evento => {
+      if (evento.key === "Enter" || evento.key === " ") {
+        evento.preventDefault();
+        abrirCalendario();
+      }
+      if (evento.key === "Escape") {
+        calendario.classList.remove("abierto");
+        campoFecha.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.getElementById("mesAnterior").addEventListener("click", () => {
+      const hoy = new Date();
+      const primerMesPermitido = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+      const anterior = new Date(mesVisible.getFullYear(), mesVisible.getMonth() - 1, 1);
+      if (anterior >= primerMesPermitido) {
+        mesVisible = anterior;
+        renderizarCalendario();
+      }
+    });
+
+    document.getElementById("mesSiguiente").addEventListener("click", () => {
+      mesVisible = new Date(mesVisible.getFullYear(), mesVisible.getMonth() + 1, 1);
+      renderizarCalendario();
+    });
+
+    document.addEventListener("click", evento => {
+      if (!evento.target.closest(".selector-fecha")) {
+        calendario.classList.remove("abierto");
+        campoFecha.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    formulario.addEventListener("submit", evento => {
+      evento.preventDefault();
+
+      const nombre = document.getElementById("nombre").value.trim();
+      const telefono = document.getElementById("telefono").value.trim();
+      const servicio = selectServicio.value;
+      const barbero = document.getElementById("barbero").value;
+      const fecha = campoFecha.value;
+      const hora = campoHora.value;
+      const errores = [];
+
+      if (nombre.length < 3) {
+        errores.push("Escribe tu nombre con al menos 3 caracteres.");
+      }
+
+      const telefonoNumeros = telefono.replace(/\D/g, "");
+
+      if (!/^8[024]9\d{7}$/.test(telefonoNumeros)) {
+        errores.push("El teléfono debe tener 10 números y el formato 809-000-0000.");
+      }
+
+      if (!servicio) {
+        errores.push("Elige un servicio.");
+      }
+
+      if (!fecha) {
+        errores.push("Elige la fecha de la cita.");
+      } else if (fecha < obtenerFechaHoy()) {
+        errores.push("La fecha no puede ser anterior a hoy.");
+      } else if (fecha === obtenerFechaHoy() && hoyEstaCerrado()) {
+        errores.push("La barbería ya cerró por hoy. Elige otra fecha para tu cita.");
+      } else {
+        const [anio, mes, dia] = fecha.split("-").map(Number);
+        const diaSemana = new Date(anio, mes - 1, dia).getDay();
+        if (diaSemana === 0) {
+          errores.push("Los domingos la barbería está cerrada. Elige otro día.");
+        }
+      }
+
+      if (!hora) {
+        errores.push("Elige la hora de la cita.");
+      } else {
+        const [horaSeleccionada, minutosSeleccionados] = hora.split(":").map(Number);
+        const minutosTotales = horaSeleccionada * 60 + minutosSeleccionados;
+        if (minutosTotales < 9 * 60 || minutosTotales > 19 * 60) {
+          errores.push("El horario disponible es de 9:00 AM a 7:00 PM.");
+        }
+      }
+
+      if (errores.length > 0) {
+        mensaje.className = "error";
+        mensaje.textContent = errores.join(" ");
+        return;
+      }
+
+      const textoBarbero =
+        barbero === "Cualquiera disponible" ? "" : ` con ${barbero}`;
+
+      mensaje.className = "ok";
+      mensaje.textContent =
+        `Listo, ${nombre}. Tu cita de ${servicio}${textoBarbero} ` +
+        `quedó para el ${fecha} a las ${hora}. ` +
+        "Esta es una demostración: la cita no ha sido enviada ni guardada.";
+
+      formulario.reset();
+    });
+
+    mostrarServicios("todos");
+
+    // La línea dorada sigue la sección visible en el menú.
+    const enlacesMenu = [...document.querySelectorAll("nav a")];
+    const seccionesMenu = enlacesMenu
+      .map(enlace => document.querySelector(enlace.getAttribute("href")))
+      .filter(Boolean);
+
+    function activarEnlace(id) {
+      enlacesMenu.forEach(enlace => {
+        const activo = enlace.getAttribute("href") === `#${id}`;
+        enlace.classList.toggle("activo", activo);
+        if (activo) {
+          enlace.setAttribute("aria-current", "page");
+        } else {
+          enlace.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    activarEnlace("inicio");
+
+    enlacesMenu.forEach(enlace => {
+      enlace.addEventListener("click", () => {
+        const id = enlace.getAttribute("href").slice(1);
+        activarEnlace(id);
+      });
+    });
+
+    if ("IntersectionObserver" in window) {
+      const observadorMenu = new IntersectionObserver((entradas) => {
+        const visibles = entradas
+          .filter(entrada => entrada.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visibles.length) {
+          activarEnlace(visibles[0].target.id);
+        }
+      }, {
+        rootMargin: "-15% 0px -65% 0px",
+        threshold: [0, 0.1, 0.25]
+      });
+
+      seccionesMenu.forEach(seccion => observadorMenu.observe(seccion));
+    }
+  </script>
+
+</body>
+</html>
